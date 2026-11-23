@@ -20,17 +20,6 @@ const { project } = Astro.props;
 
   <MapIllustration />
 
-  <dl class="stats">
-    {
-      project.stats.map((stat) => (
-        <div>
-          <dt>{stat.label}</dt>
-          <dd>{stat.value}</dd>
-        </div>
-      ))
-    }
-  </dl>
-
   <Chips items={project.stack} />
 
   <a class="visit" href={project.link.href} target="_blank" rel="noopener">
@@ -53,29 +42,6 @@ const { project } = Astro.props;
   .description {
     color: var(--muted);
     font-size: 14px;
-  }
-
-  .stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 26px;
-    margin-top: 16px;
-  }
-
-  .stats div {
-    display: flex;
-    flex-direction: column-reverse;
-  }
-
-  .stats dd {
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--peach);
-  }
-
-  .stats dt {
-    font-size: 12px;
-    color: var(--muted);
   }
 
   .visit {

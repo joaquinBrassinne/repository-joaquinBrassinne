@@ -30,18 +30,12 @@ export interface Experience {
   stack: string[];
 }
 
-export interface Stat {
-  value: string;
-  label: string;
-}
-
 export interface FeaturedProject {
   name: string;
   label: string;
   description: string;
   status: ProjectStatus;
   stack: string[];
-  stats: Stat[];
   link: { href: string; text: string };
 }
 
@@ -90,10 +84,6 @@ export const featured: FeaturedProject = {
     "Conecta personas con gimnasios, pilates, yoga, pádel y trekking. Los locales publican cupones en un mapa; los clientes los canjean sin cuenta.",
   status: "live",
   stack: ["Go · chi", "sqlc", "PostGIS", "Redis", "Next.js"],
-  stats: [
-    { value: "3", label: "actores" },
-    { value: "PostGIS", label: "búsqueda geo" },
-  ],
   link: { href: "https://somosmovo.com.ar", text: "somosmovo.com.ar" },
 };
 
