@@ -71,7 +71,7 @@ export const profile: Profile = {
   availability: "Buscando rol Backend · Go o Java",
   email: "joakobrassinne@gmail.com",
   github: "https://github.com/joaquinBrassinne",
-  education: "Tecnicatura Superior en Desarrollo de Software · 3er año",
+  education: "Desarrollador de software",
 };
 
 export const experience: Experience = {
@@ -133,10 +133,10 @@ export const skills: { name: string; icon?: TechId }[] = [
 
 export const moreProjects: LinkProject[] = [
   {
-    name: "Pasos Firmes",
-    label: "Líder técnico · 7 devs",
-    description: "API para banco de prótesis · Spring Boot",
-    href: "https://github.com/joaquinBrassinne/pasos-firmes-backend",
+    name: "Crazy Sports",
+    label: "Full stack · Tests en CI",
+    description: "Clubes de Río Tercero · Spring + React",
+    href: "https://github.com/joaquinBrassinne/locos-del-deporte",
   },
   {
     name: "Biblioteca Horizonte",
