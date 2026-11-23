@@ -1,0 +1,47 @@
+---
+import { techIdFor } from "../data/tech";
+import TechIcon from "./TechIcon.astro";
+
+interface Props {
+  items: string[];
+  label?: string;
+}
+
+const { items, label = "Tecnologías" } = Astro.props;
+---
+
+<ul class="chips" aria-label={label}>
+  {
+    items.map((item) => {
+      const id = techIdFor(item);
+      return (
+        <li class="chip">
+          {id && <TechIcon id={id} size={12} />}
+          {item}
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+    list-style: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font: 12px var(--mono);
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--tile-2);
+    border: 1px solid var(--line);
+    color: #d4d4e2;
+  }
+</style>

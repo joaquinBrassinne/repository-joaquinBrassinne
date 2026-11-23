@@ -1,0 +1,37 @@
+---
+import type { Project } from "../data/portfolio";
+import Tile from "./Tile.astro";
+import StatusPill from "./StatusPill.astro";
+import Chips from "./Chips.astro";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<Tile as="article" wide={project.wide} class="project">
+  <StatusPill status={project.status} />
+  <p class="label">{project.label}</p>
+  <h2>{project.name}</h2>
+  <p class="description">{project.description}</p>
+  <Chips items={project.stack} />
+</Tile>
+
+<style>
+  .label {
+    padding-right: 120px;
+  }
+
+  h2 {
+    margin: 8px 0 6px;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+
+  .description {
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>

@@ -1,0 +1,100 @@
+---
+// Base card of the bento grid. Every other block composes it.
+import type { HTMLTag } from "astro/types";
+
+interface Props {
+  as?: HTMLTag;
+  href?: string;
+  wide?: boolean;
+  tall?: boolean;
+  tone?: "intro" | "status" | "feature" | "experience" | "contact";
+  class?: string;
+  [attr: string]: unknown;
+}
+
+const { as = "div", href, wide, tall, tone, class: className, ...rest } = Astro.props;
+const Tag = href ? "a" : as;
+---
+
+<Tag
+  href={href}
+  class:list={["tile", tone && `tile--${tone}`, { "tile--wide": wide, "tile--tall": tall, "tile--link": href }, className]}
+  {...rest}
+>
+  <slot />
+</Tag>
+
+<style>
+  .tile {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    padding: 24px;
+    background: var(--tile);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-tile);
+    transition:
+      border-color 0.2s,
+      transform 0.2s;
+  }
+
+  .tile--link {
+    text-decoration: none;
+  }
+
+  .tile--link:hover {
+    border-color: var(--line-hover);
+    transform: translateY(-2px);
+  }
+
+  .tile--wide {
+    grid-column: span 2;
+  }
+
+  .tile--tall {
+    grid-row: span 2;
+  }
+
+  .tile--intro {
+    background: linear-gradient(160deg, #1d1a3a 0%, var(--tile) 60%);
+  }
+
+  .tile--status {
+    background: #16210f;
+    border-color: #2e4420;
+  }
+
+  .tile--feature {
+    background: linear-gradient(180deg, #152232 0%, var(--tile) 70%);
+  }
+
+  .tile--experience {
+    background: linear-gradient(160deg, #2a1b14 0%, var(--tile) 65%);
+  }
+
+  .tile--contact {
+    background: var(--violet);
+    border-color: var(--violet);
+    color: var(--violet-ink);
+  }
+
+  @media (max-width: 620px) {
+    .tile--wide {
+      grid-column: span 1;
+    }
+
+    .tile--tall {
+      grid-row: span 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile {
+      transition: none;
+    }
+
+    .tile--link:hover {
+      transform: none;
+    }
+  }
+</style>

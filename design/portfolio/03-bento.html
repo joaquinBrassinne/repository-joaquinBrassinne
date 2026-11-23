@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joaquín Brassinne — Backend Developer</title>
+<style>
+  :root{
+    --bg:#0b0b12; --tile:#15151f; --tile2:#1c1c29; --line:#2a2a3a; --text:#f1f1f6; --muted:#a3a3b8;
+    --violet:#8b7cff; --lime:#c6f36b; --sky:#6cc4ff; --peach:#ffb38a;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono: ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font:15px/1.55 var(--sans);min-height:100vh}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--lime);color:#000;padding:6px 10px}
+  .skip:focus{left:8px}
+  .wrap{max-width:1280px;margin:0 auto;padding:28px}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:14px}
+  .t{background:var(--tile);border:1px solid var(--line);border-radius:20px;padding:24px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+  a.t{text-decoration:none;display:block}
+  a.t:hover{border-color:#4a4a66;transform:translateY(-2px)}
+  .label{font:12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+
+  .intro{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#1d1a3a 0%,var(--tile) 60%)}
+  .avatar{width:64px;height:64px;border-radius:18px;background:var(--violet);display:grid;place-items:center;font-weight:800;font-size:24px;color:#14112e}
+  h1{font-size:clamp(34px,4vw,52px);line-height:1.05;letter-spacing:-.02em;margin:22px 0 12px}
+  h1 span{color:var(--violet)}
+  .intro p{color:var(--muted);max-width:520px;font-size:16px}
+  .actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .btn{padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--tile2)}
+  .btn.main{background:var(--lime);color:#18210a;border-color:var(--lime)}
+  .btn:hover{filter:brightness(1.1)}
+
+  .status{background:#16210f;border-color:#2e4420}
+  .status .big{font-size:22px;font-weight:700;margin-top:10px;line-height:1.2}
+  .pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lime);margin-right:8px;animation:p 2s infinite}
+  @keyframes p{0%{box-shadow:0 0 0 0 rgba(198,243,107,.5)}70%{box-shadow:0 0 0 10px rgba(198,243,107,0)}100%{box-shadow:0 0 0 0 rgba(198,243,107,0)}}
+  .loc .big{font-size:22px;font-weight:700;margin-top:10px}
+  .loc p{color:var(--muted);font-size:14px}
+
+  .proj h2{font-size:22px;margin:8px 0 6px;letter-spacing:-.01em}
+  .proj p{color:var(--muted);font-size:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chip{font:12px var(--mono);padding:3px 9px;border-radius:999px;background:var(--tile2);border:1px solid var(--line);color:#d4d4e2}
+  .pill{position:absolute;top:20px;right:20px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .pill.live{background:var(--lime);color:#18210a}
+  .pill.wip{background:#3a2f12;color:#ffd77a}
+  .pill.priv{background:#2a2140;color:#c9bfff}
+  .wide{grid-column:span 2}
+  .tall{grid-row:span 2}
+  .feature{background:linear-gradient(180deg,#152232 0%,var(--tile) 70%)}
+  .map{margin-top:18px;height:120px;border-radius:14px;background:#0f1a26;border:1px solid #20344a;position:relative}
+  .map i{position:absolute;width:12px;height:12px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--sky)}
+  .stat{display:flex;gap:26px;margin-top:16px}
+  .stat b{display:block;font-size:26px;color:var(--peach)}
+  .stat span{font-size:12px;color:var(--muted)}
+
+  .xp{background:linear-gradient(160deg,#2a1b14 0%,var(--tile) 65%)}
+  .xp h2{font-size:20px;margin:8px 0 4px}
+  .xp .co{color:var(--peach);font-weight:600}
+  .xp p{color:var(--muted);font-size:14px;margin-top:8px}
+
+  .stack ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .stack li{padding:8px 12px;border-radius:10px;background:var(--tile2);border:1px solid var(--line);font-size:14px;font-weight:600}
+  .stack li.go{color:var(--sky)} .stack li.java{color:var(--peach)} .stack li.ts{color:var(--violet)}
+
+  .small h2{font-size:17px;margin:6px 0 4px}
+  .small p{color:var(--muted);font-size:13px}
+  .arrow{position:absolute;right:20px;bottom:18px;color:var(--muted);font-size:18px}
+
+  .contact{background:var(--violet);color:#14112e;border-color:var(--violet)}
+  .contact .label{color:#2d2660}
+  .contact h2{font-size:26px;line-height:1.15;margin:8px 0 14px}
+  .contact a{font-weight:700;text-underline-offset:4px}
+  .contact :focus-visible{outline-color:#14112e}
+
+  footer{color:var(--muted);font-size:13px;padding:24px 4px 8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  @media (max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:620px){
+    .wrap{padding:16px}
+    .grid{grid-template-columns:1fr}
+    .intro,.wide{grid-column:span 1}
+    .intro,.tall{grid-row:span 1}
+  }
+  @media (prefers-reduced-motion:reduce){.pulse{animation:none}.t{transition:none}a.t:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<main id="main" class="wrap">
+  <h2 class="label" style="position:absolute;left:-999px">Portfolio de Joaquín Brassinne</h2>
+  <div class="grid">
+    <header class="t intro">
+      <div class="avatar" aria-hidden="true">JB</div>
+      <div>
+        <h1>Joaquín Brassinne<br><span>Backend Developer</span></h1>
+        <p>Go y Java/Spring Boot. Construyo APIs que escalan y se pueden mantener, y sistemas que hoy usan clientes reales.</p>
+        <div class="actions">
+          <a class="btn main" href="mailto:joakobrassinne@gmail.com">Contactame</a>
+          <a class="btn" href="https://github.com/joaquinBrassinne">GitHub ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="t status">
+      <p class="label"><span class="pulse" aria-hidden="true"></span>Disponible</p>
+      <p class="big">Buscando rol Backend · Go o Java</p>
+    </div>
+    <div class="t loc">
+      <p class="label">Base</p>
+      <p class="big">Córdoba, AR</p>
+      <p>Remoto o híbrido · UTC−3</p>
+    </div>
+
+    <div class="t xp wide">
+      <p class="label">Experiencia · ene–mar 2026</p>
+      <h2>Software Developer · <span class="co">N5 Now</span></h2>
+      <p>Mensajería sobre WhatsApp Business API con Twilio e Infobip y un job que enruta al proveedor activo. CQRS + DDD, AWS S3.</p>
+      <div class="chips"><span class="chip">C# / .NET Core</span><span class="chip">CQRS</span><span class="chip">DDD</span></div>
+    </div>
+
+    <article class="t proj wide tall feature">
+      <span class="pill wip">En desarrollo</span>
+      <p class="label">Proyecto destacado · SaaS</p>
+      <h2>MOVO</h2>
+      <p>Conecta personas con gimnasios, pilates, yoga, pádel y trekking. Los locales publican cupones en un mapa; los clientes los canjean sin cuenta.</p>
+      <div class="map" aria-hidden="true"><i style="left:18%;top:40%"></i><i style="left:42%;top:22%;background:var(--lime)"></i><i style="left:63%;top:55%"></i><i style="left:80%;top:30%;background:var(--peach)"></i></div>
+      <div class="stat"><div><b>3</b><span>actores</span></div><div><b>PostGIS</b><span>búsqueda geo</span></div><div><b>0</b><span>if plan == "pro"</span></div></div>
+      <div class="chips"><span class="chip">Go · chi</span><span class="chip">sqlc</span><span class="chip">Redis</span><span class="chip">Next.js</span></div>
+    </article>
+
+    <article class="t proj">
+      <span class="pill live">En producción</span>
+      <p class="label">Cliente real</p>
+      <h2>Mora</h2>
+      <p>Gestión de gimnasio: alumnos, profesores y planes. Vendido y en uso. v2.0 en camino.</p>
+      <div class="chips"><span class="chip">Go</span><span class="chip">PostgreSQL</span></div>
+    </article>
+
+    <article class="t proj">
+      <span class="pill priv">Privado</span>
+      <p class="label">Tiempo real</p>
+      <h2>GoCord</h2>
+      <p>Clon de Discord: WebSockets, voz WebRTC y cliente de terminal.</p>
+      <div class="chips"><span class="chip">Go</span><span class="chip">WebRTC</span></div>
+    </article>
+
+    <article class="t proj wide">
+      <span class="pill wip">En desarrollo</span>
+      <p class="label">Sector público · mobile-first</p>
+      <h2>PoliGest</h2>
+      <p>Actas policiales de Río Tercero desde el celular: croquis sobre mapa, firmas en pantalla y .docx generado en Go. Reemplaza papel y transcripción.</p>
+      <div class="chips"><span class="chip">Go · Gin</span><span class="chip">React + TS</span><span class="chip">testcontainers</span></div>
+    </article>
+
+    <div class="t stack wide">
+      <p class="label">Stack</p>
+      <ul>
+        <li class="go">Go</li><li class="java">Java · Spring Boot</li><li class="ts">TypeScript · NestJS</li>
+        <li>PostgreSQL</li><li>MySQL</li><li>Redis</li><li>Docker</li><li>AWS S3</li><li>DDD</li><li>CQRS</li>
+      </ul>
+    </div>
+
+    <a class="t small" href="https://github.com/joaquinBrassinne/pasos-firmes-backend">
+      <p class="label">Líder técnico · 7 devs</p><h2>Pasos Firmes</h2><p>API para banco de prótesis · Spring Boot</p><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="t small" href="https://github.com/joaquinBrassinne/Biblioteca-horizonte">
+      <p class="label">Full stack · RBAC</p><h2>Biblioteca Horizonte</h2><p>Reservas sin colisiones · Spring + React</p><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="t small" href="https://alma-page.vercel.app">
+      <p class="label">Demo online</p><h2>Alma Fitness</h2><p>Acceso por DNI y membresías</p><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="t small" href="https://github.com/joaquinBrassinne/misGastosExpo">
+      <p class="label">Mobile</p><h2>Mis Gastos</h2><p>Finanzas con SQLite · Expo</p><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="t small" href="https://github.com/joaquinBrassinne/Pomodoro-Go">
+      <p class="label">Go · Gin</p><h2>Pomodoro Go</h2><p>Tiempo on-the-fly, sin ticker</p><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="t small" href="https://github.com/joaquinBrassinne/NewsReactNative">
+      <p class="label">Mobile</p><h2>Noticias RN</h2><p>NewsAPI y favoritos</p><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+
+    <section class="t contact wide" aria-labelledby="h-c">
+      <p class="label">Contacto</p>
+      <h2 id="h-c">¿Tenés un rol backend o un proyecto en mente?</h2>
+      <p><a href="mailto:joakobrassinne@gmail.com">joakobrassinne@gmail.com</a> · <a href="https://github.com/joaquinBrassinne">GitHub</a></p>
+    </section>
+  </div>
+  <footer><span>© 2026 Joaquín Brassinne</span><span>Tecnicatura Superior en Desarrollo de Software · 3er año</span></footer>
+</main>
+</body>
+</html>

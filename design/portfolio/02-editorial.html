@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joaquín Brassinne — Backend Developer</title>
+<style>
+  :root{
+    --paper:#f6f3ee; --ink:#1a1a1a; --soft:#57534e; --rule:#d6d0c4; --accent:#b4371f; --card:#fffdf9;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:6px 10px}
+  .skip:focus{left:8px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+
+  header.top{border-bottom:1px solid var(--rule)}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;font-size:14px}
+  header.top nav ul{display:flex;gap:28px;list-style:none}
+  header.top a{text-decoration:none;color:var(--soft)}
+  header.top a:hover{color:var(--ink)}
+  .mark{font-family:var(--serif);font-size:20px;color:var(--ink)!important}
+
+  .hero{display:grid;grid-template-columns:1.6fr 1fr;gap:60px;padding:96px 0 80px;border-bottom:1px solid var(--rule)}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.4vw,88px);line-height:1;letter-spacing:-.02em;margin:18px 0 28px}
+  h1 em{color:var(--accent)}
+  .hero p.lead{font-size:20px;color:var(--soft);max-width:600px}
+  .aside{align-self:end;border-left:1px solid var(--rule);padding-left:28px;font-size:15px;color:var(--soft)}
+  .aside dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-top:16px;font-weight:600}
+  .aside dt:first-child{margin-top:0}
+  .links{display:flex;gap:18px;margin-top:34px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 22px;border:1px solid var(--ink);text-decoration:none;font-size:15px;border-radius:999px}
+  .btn.fill{background:var(--ink);color:var(--paper)}
+  .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;padding:72px 0 28px}
+  h2{font-family:var(--serif);font-weight:400;font-size:44px;letter-spacing:-.01em}
+  .count{color:var(--soft);font-size:14px}
+
+  .case{display:grid;grid-template-columns:80px 1.2fr 1fr;gap:40px;padding:44px 0;border-top:1px solid var(--rule)}
+  .num{font-family:var(--serif);font-size:44px;color:var(--accent);line-height:1}
+  .case h3{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.1;margin-bottom:12px}
+  .case .kind{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:10px;font-weight:600}
+  .case p{color:var(--soft)}
+  .facts{background:var(--card);border:1px solid var(--rule);padding:24px;font-size:15px}
+  .facts h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+  .facts ul{list-style:none;display:grid;gap:8px;margin-bottom:18px}
+  .facts li{padding-left:16px;position:relative;color:var(--soft)}
+  .facts li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:1px;background:var(--accent)}
+  .stackline{font-size:13px;color:var(--ink);border-top:1px solid var(--rule);padding-top:12px}
+  .more-link{font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;display:inline-block;margin-top:16px}
+  .badge{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:#e7efe3;color:#2f5d27;font-weight:600;margin-left:8px;vertical-align:middle;font-family:var(--sans)}
+  .badge.wip{background:#f5ead2;color:#7a5410}
+
+  .index{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+  .index a{display:block;padding:26px 24px 26px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+  .index a:hover h3{color:var(--accent)}
+  .index h3{font-family:var(--serif);font-weight:400;font-size:24px}
+  .index p{font-size:14px;color:var(--soft)}
+
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:40px 0 80px}
+  .quote{font-family:var(--serif);font-size:30px;line-height:1.3}
+  .xp{border-top:1px solid var(--rule);padding-top:20px;margin-bottom:28px}
+  .xp .when{font-size:13px;color:var(--soft)}
+  .xp h3{font-size:19px;margin:4px 0 6px}
+  .xp p{color:var(--soft);font-size:16px}
+
+  .contact{background:var(--ink);color:var(--paper);padding:90px 0}
+  .contact h2{font-size:clamp(40px,6vw,76px);line-height:1.05;max-width:900px}
+  .contact a.mail{display:inline-block;margin-top:30px;font-family:var(--serif);font-size:clamp(22px,3vw,34px);color:#fff;text-underline-offset:6px}
+  .contact a.mail:hover{color:#f2a48f}
+  .contact .sub{color:#c9c3b8;margin-top:16px}
+  .contact :focus-visible{outline-color:#f2a48f}
+  footer{background:var(--ink);color:#a8a29e;font-size:13px;padding:0 0 40px}
+
+  @media (max-width:900px){
+    .wrap{padding:0 22px}
+    header.top nav{display:none}
+    .hero,.about{grid-template-columns:1fr;gap:36px}
+    .aside{border-left:0;border-top:1px solid var(--rule);padding:24px 0 0}
+    .case{grid-template-columns:1fr;gap:16px}
+    .index{grid-template-columns:1fr}
+    h2{font-size:34px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#">J. Brassinne</a>
+    <nav aria-label="Principal"><ul>
+      <li><a href="#trabajo">Trabajo</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <section class="hero" aria-labelledby="h1">
+      <div>
+        <p class="eyebrow">Backend Developer · Córdoba, Argentina</p>
+        <h1 id="h1">Sistemas backend que <em>clientes reales</em> usan todos los días.</h1>
+        <p class="lead">Soy Joaquín Brassinne. Diseño APIs en Go y Java/Spring Boot pensando en que escalen y que se puedan mantener — con DDD, tests y decisiones documentadas.</p>
+        <div class="links">
+          <a class="btn fill" href="#trabajo">Ver casos de estudio</a>
+          <a class="btn" href="https://github.com/joaquinBrassinne">GitHub ↗</a>
+        </div>
+      </div>
+      <dl class="aside">
+        <dt>Ahora</dt><dd>Buscando mi próximo rol backend (Go o Java)</dd>
+        <dt>Experiencia</dt><dd>N5 Now — mensajería sobre WhatsApp Business API</dd>
+        <dt>Formación</dt><dd>Tecnicatura Superior en Desarrollo de Software, 3er año</dd>
+      </dl>
+    </section>
+
+    <section id="trabajo" aria-labelledby="h-work">
+      <div class="sec-head"><h2 id="h-work">Trabajo seleccionado</h2><span class="count">4 casos · 6 proyectos más</span></div>
+
+      <article class="case">
+        <span class="num" aria-hidden="true">01</span>
+        <div>
+          <p class="kind">Producto · Cliente real</p>
+          <h3>Mora <span class="badge">En producción</span></h3>
+          <p>Un gimnasio necesitaba dejar las planillas: alumnos, profesores y planes en un solo lugar. Construí el sistema, lo vendí y hoy lo usan a diario. Ya estoy trabajando en la versión 2.0 con lo que aprendimos en producción.</p>
+        </div>
+        <div class="facts">
+          <h4>Lo que resolví</h4>
+          <ul><li>Altas, vencimientos y planes de alumnos</li><li>Gestión de profesores y horarios</li><li>Despliegue con Docker para el cliente</li></ul>
+          <p class="stackline">Go · PostgreSQL · Docker</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <span class="num" aria-hidden="true">02</span>
+        <div>
+          <p class="kind">SaaS B2B2C · Arquitectura</p>
+          <h3>MOVO <span class="badge wip">En desarrollo</span></h3>
+          <p>Conecta personas con gimnasios, pilates, yoga, pádel y trekking. Los locales pagan para aparecer en un mapa y ofrecer cupones; los clientes los generan sin crear cuenta y contactan por WhatsApp.</p>
+          <p class="more-link" style="text-decoration:none">Repo privado · demo a pedido</p>
+        </div>
+        <div class="facts">
+          <h4>Decisiones clave</h4>
+          <ul><li>Límites de plan por configuración: el código nunca pregunta <code>if plan == "pro"</code></li><li>Métricas como contadores agregados, sin IPs</li><li>Worker con lock consultivo de PostgreSQL</li></ul>
+          <p class="stackline">Go · chi · sqlc · PostGIS · Redis · Next.js · R2</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <span class="num" aria-hidden="true">03</span>
+        <div>
+          <p class="kind">Sector público · Mobile-first</p>
+          <h3>PoliGest <span class="badge wip">En desarrollo</span></h3>
+          <p>La policía de Río Tercero escribía actas a mano, las pasaba a .doc y las imprimía. PoliGest permite completarlas desde el celular, con croquis sobre mapa y firmas en pantalla, y genera el .docx listo para imprimir.</p>
+        </div>
+        <div class="facts">
+          <h4>Lo construido</h4>
+          <ul><li>Renderer .docx propio en Go, desacoplado</li><li>17 pruebas automáticas y ADRs</li><li>Autoguardado de borradores</li></ul>
+          <p class="stackline">Go · Gin · React + TS · PostgreSQL · testcontainers</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <span class="num" aria-hidden="true">04</span>
+        <div>
+          <p class="kind">Trabajo en equipo · Liderazgo</p>
+          <h3>Pasos Firmes</h3>
+          <p>API REST para un banco de prótesis, en No Country. Fui líder técnico del equipo backend de 7 personas: definí la arquitectura, repartí el trabajo y revisé cada entrega.</p>
+          <a class="more-link" href="https://github.com/joaquinBrassinne/pasos-firmes-backend">Ver el código ↗</a>
+        </div>
+        <div class="facts">
+          <h4>Mi rol</h4>
+          <ul><li>Líder técnico backend</li><li>Code review y estándares del equipo</li><li>Deploy del backend</li></ul>
+          <p class="stackline">Java · Spring Boot · PostgreSQL</p>
+        </div>
+      </article>
+
+      <div class="sec-head" style="padding-top:56px"><h2 style="font-size:30px">Más proyectos</h2></div>
+      <div class="index">
+        <a href="mailto:joakobrassinne@gmail.com?subject=GoCord"><h3>GoCord ✉</h3><p>Clon de Discord con WebSockets, voz WebRTC y cliente TUI · Go · privado, a pedido</p></a>
+        <a href="https://github.com/joaquinBrassinne/Biblioteca-horizonte"><h3>Biblioteca Horizonte ↗</h3><p>Reservas con RBAC, auditoría y control de colisiones · Spring Boot · React</p></a>
+        <a href="https://alma-page.vercel.app"><h3>Alma Fitness ↗</h3><p>Acceso por DNI y membresías · Spring Boot · MySQL</p></a>
+        <a href="https://github.com/joaquinBrassinne/misGastosExpo"><h3>Mis Gastos ↗</h3><p>App móvil de finanzas con SQLite e informes · Expo · TS</p></a>
+        <a href="https://github.com/joaquinBrassinne/Pomodoro-Go"><h3>Pomodoro Go ↗</h3><p>Tiempo calculado por request, sin ticker · Go · Gin</p></a>
+        <a href="https://github.com/joaquinBrassinne/NewsReactNative"><h3>Noticias RN ↗</h3><p>NewsAPI, categorías y favoritos persistidos · React Native</p></a>
+      </div>
+    </section>
+
+    <section id="sobre-mi" class="about" aria-labelledby="h-about">
+      <div>
+        <h2 id="h-about" style="margin-bottom:24px">Sobre mí</h2>
+        <p class="quote">“Me importa menos que el código funcione hoy y más que alguien pueda cambiarlo mañana sin miedo.”</p>
+      </div>
+      <div>
+        <div class="xp"><p class="when">Ene – Mar 2026 · Remoto</p><h3>Software Developer — N5 Now</h3><p>Integré Twilio e Infobip sobre WhatsApp Business API y un background job que enruta al proveedor activo. CQRS + DDD, audios en AWS S3, C#/.NET Core.</p></div>
+        <div class="xp"><p class="when">Stack</p><h3>Go · Java · TypeScript</h3><p>Gin, Spring Boot, NestJS · PostgreSQL, MySQL, Redis · Docker, AWS S3, GitHub Actions · REST, DDD, CQRS.</p></div>
+        <div class="xp"><p class="when">Ahora</p><h3>Aprendiendo en serio</h3><p>Concurrencia y testing en Go, TDD y DDD aplicados en proyectos propios.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="contacto" class="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <h2 id="h-contact">¿Necesitás a alguien para el backend? Hablemos.</h2>
+      <a class="mail" href="mailto:joakobrassinne@gmail.com">joakobrassinne@gmail.com</a>
+      <p class="sub">También en <a href="https://github.com/joaquinBrassinne">github.com/joaquinBrassinne</a> · Córdoba, Argentina</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 Joaquín Brassinne</div></footer>
+</body>
+</html>

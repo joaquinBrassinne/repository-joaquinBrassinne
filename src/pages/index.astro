@@ -1,0 +1,254 @@
+---
+import Base from "../layouts/Base.astro";
+import Tile from "../components/Tile.astro";
+import Chips from "../components/Chips.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import FeaturedProject from "../components/FeaturedProject.astro";
+import LinkTile from "../components/LinkTile.astro";
+import TechIcon from "../components/TechIcon.astro";
+import { experience, featured, moreProjects, profile, projects, skills } from "../data/portfolio";
+
+const year = new Date().getFullYear();
+---
+
+<Base
+  title={`${profile.name} — ${profile.role}`}
+  description={`${profile.name}, ${profile.role} en Go y Java/Spring Boot. Proyectos, experiencia y contacto.`}
+>
+  <main id="main" class="page">
+    <div class="grid">
+      <Tile as="header" tone="intro" wide tall class="intro">
+        <div class="avatar" aria-hidden="true">{profile.initials}</div>
+        <div>
+          <h1>{profile.name}<br /><span>{profile.role}</span></h1>
+          <p class="summary">{profile.summary}</p>
+          <div class="actions">
+            <a class="btn btn--primary" href={`mailto:${profile.email}`}>Contactame</a>
+            <a class="btn" href={profile.github} target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </Tile>
+
+      <Tile tone="status" wide>
+        <p class="label"><span class="pulse" aria-hidden="true"></span>Disponible</p>
+        <p class="big">{profile.availability}</p>
+      </Tile>
+
+      <Tile as="section" tone="experience" wide aria-labelledby="experience-title">
+        <p class="label">Experiencia · {experience.period}</p>
+        <h2 id="experience-title" class="experience-title">
+          {experience.role} · <span>{experience.company}</span>
+        </h2>
+        <p class="muted">{experience.summary}</p>
+        <Chips items={experience.stack} />
+      </Tile>
+
+      <FeaturedProject project={featured} />
+
+      {projects.map((project) => <ProjectCard project={project} />)}
+
+      <Tile as="section" wide aria-labelledby="stack-title">
+        <h2 id="stack-title" class="label">Stack</h2>
+        <ul class="skills">
+          {
+            skills.map((skill) => (
+              <li>
+                {skill.icon && <TechIcon id={skill.icon} size={16} />}
+                {skill.name}
+              </li>
+            ))
+          }
+        </ul>
+      </Tile>
+
+      {moreProjects.map((project) => <LinkTile project={project} />)}
+
+      <Tile as="section" tone="contact" wide aria-labelledby="contact-title" class="contact">
+        <p class="label">Contacto</p>
+        <h2 id="contact-title">¿Tenés un rol backend o un proyecto en mente?</h2>
+        <p>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a> ·
+          <a href={profile.github} target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </Tile>
+    </div>
+
+    <footer class="footer">
+      <span>© {year} {profile.name}</span>
+      <span>{profile.education}</span>
+    </footer>
+  </main>
+</Base>
+
+<style>
+  .page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: minmax(150px, auto);
+    gap: 14px;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: var(--violet);
+    color: var(--violet-ink);
+    font-weight: 800;
+    font-size: 24px;
+  }
+
+  h1 {
+    margin-bottom: 12px;
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  h1 span {
+    color: var(--violet);
+  }
+
+  .summary {
+    max-width: 520px;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .big {
+    margin-top: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .muted {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .pulse {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(198, 243, 107, 0.5);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(198, 243, 107, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(198, 243, 107, 0);
+    }
+  }
+
+  .experience-title {
+    margin: 8px 0 4px;
+    font-size: 20px;
+  }
+
+  .experience-title span {
+    color: var(--peach);
+  }
+
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    list-style: none;
+  }
+
+  .skills li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--tile-2);
+    border: 1px solid var(--line);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .contact .label {
+    color: #2d2660;
+  }
+
+  .contact h2 {
+    margin: 8px 0 14px;
+    font-size: 26px;
+    line-height: 1.15;
+  }
+
+  .contact a {
+    font-weight: 700;
+    text-underline-offset: 4px;
+  }
+
+  .contact a:focus-visible {
+    outline-color: var(--violet-ink);
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 24px 4px 8px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 1024px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 620px) {
+    .page {
+      padding: 16px;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulse {
+      animation: none;
+    }
+  }
+</style>

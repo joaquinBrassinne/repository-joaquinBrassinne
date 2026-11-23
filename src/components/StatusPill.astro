@@ -1,0 +1,38 @@
+---
+import { statusLabel, type ProjectStatus } from "../data/portfolio";
+
+interface Props {
+  status: ProjectStatus;
+}
+
+const { status } = Astro.props;
+---
+
+<span class:list={["pill", `pill--${status}`]}>{statusLabel[status]}</span>
+
+<style>
+  .pill {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .pill--live {
+    background: var(--lime);
+    color: var(--lime-ink);
+  }
+
+  .pill--wip {
+    background: #3a2f12;
+    color: #ffd77a;
+  }
+
+  .pill--private {
+    background: #2a2140;
+    color: #c9bfff;
+  }
+</style>

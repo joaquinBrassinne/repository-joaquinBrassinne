@@ -1,0 +1,96 @@
+---
+import type { FeaturedProject } from "../data/portfolio";
+import Tile from "./Tile.astro";
+import StatusPill from "./StatusPill.astro";
+import Chips from "./Chips.astro";
+import MapIllustration from "./MapIllustration.astro";
+
+interface Props {
+  project: FeaturedProject;
+}
+
+const { project } = Astro.props;
+---
+
+<Tile as="article" tone="feature" wide tall>
+  <StatusPill status={project.status} />
+  <p class="label">{project.label}</p>
+  <h2>{project.name}</h2>
+  <p class="description">{project.description}</p>
+
+  <MapIllustration />
+
+  <dl class="stats">
+    {
+      project.stats.map((stat) => (
+        <div>
+          <dt>{stat.label}</dt>
+          <dd>{stat.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <Chips items={project.stack} />
+
+  <a class="visit" href={project.link.href} target="_blank" rel="noopener">
+    Visitar {project.link.text} <span aria-hidden="true">↗</span>
+    <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+  </a>
+</Tile>
+
+<style>
+  .label {
+    padding-right: 120px;
+  }
+
+  h2 {
+    margin: 8px 0 6px;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+
+  .description {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+    margin-top: 16px;
+  }
+
+  .stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .stats dd {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--peach);
+  }
+
+  .stats dt {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .visit {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 16px;
+    border-radius: var(--radius-control);
+    background: var(--sky);
+    color: #06202f;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .visit:hover {
+    filter: brightness(1.1);
+  }
+</style>

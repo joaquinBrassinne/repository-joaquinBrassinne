@@ -1,0 +1,9 @@
+{
+  "title": "Portfolio — Joaquín Brassinne",
+  "brief": "Portfolio estático (Vercel, sin backend) de un Backend Developer Go/Java con sus proyectos de GitHub, experiencia y contacto",
+  "artboards": [
+    { "file": "01-terminal.html", "title": "Terminal", "tradeoff": "Identidad backend fuerte y memorable; puede sentirse de nicho para reclutadores no técnicos", "width": 1440, "height": 900 },
+    { "file": "02-editorial.html", "title": "Editorial / casos de estudio", "tradeoff": "Cuenta el porqué de cada proyecto y transmite seniority; scroll más largo y menos escaneable", "width": 1440, "height": 900 },
+    { "file": "03-bento.html", "title": "Bento grid", "tradeoff": "Todo escaneable en 10 segundos, moderno; menos profundidad por proyecto", "width": 1440, "height": 900 }
+  ]
+}

@@ -1,0 +1,29 @@
+---
+import { iconColor, techIcons, type TechId } from "../data/tech";
+
+interface Props {
+  id: TechId;
+  size?: number;
+}
+
+const { id, size = 16 } = Astro.props;
+const icon = techIcons[id];
+---
+
+<svg
+  class="tech-icon"
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill={iconColor(icon.hex)}
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={icon.path} />
+</svg>
+
+<style>
+  .tech-icon {
+    flex: none;
+  }
+</style>

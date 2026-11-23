@@ -1,0 +1,62 @@
+---
+// Decorative city map for the MOVO card: blocks, avenues, a river, parks and pins.
+// Pure inline SVG, no external tiles or requests.
+
+// [x, y, fill] in viewBox units.
+const pins: [number, number, string][] = [
+  [92, 70, "var(--sky)"],
+  [178, 40, "var(--lime)"],
+  [262, 92, "var(--sky)"],
+  [330, 52, "var(--peach)"],
+];
+
+const blocks: [number, number][] = [];
+for (let x = 8; x < 400; x += 46) {
+  for (let y = 6; y < 140; y += 34) {
+    blocks.push([x, y]);
+  }
+}
+---
+
+<svg class="map" viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <rect width="400" height="140" fill="#0f1a26" />
+
+  <g fill="#15263a">
+    {blocks.map(([x, y]) => <rect x={x} y={y} width="38" height="26" rx="3" />)}
+  </g>
+
+  <g fill="#173a2c">
+    <rect x="146" y="74" width="38" height="26" rx="3" />
+    <rect x="330" y="6" width="38" height="26" rx="3" />
+    <rect x="54" y="108" width="38" height="26" rx="3" />
+  </g>
+
+  <path d="M-10 128 C 70 104, 120 136, 200 118 S 330 96, 410 116" fill="none" stroke="#1d4766" stroke-width="12" />
+
+  <g fill="none" stroke="#2a4560" stroke-linecap="round">
+    <path d="M0 37 H400" stroke-width="5" />
+    <path d="M142 0 V140" stroke-width="5" />
+    <path d="M-10 150 L250 -10" stroke-width="4" />
+  </g>
+
+  {
+    pins.map(([x, y, fill]) => (
+      <g transform={`translate(${x} ${y})`}>
+        <ellipse cx="0" cy="1" rx="5" ry="2" fill="#000" opacity="0.35" />
+        <path d="M0 0 C -9 -11, -9 -22, 0 -22 C 9 -22, 9 -11, 0 0 Z" fill={fill} />
+        <circle cx="0" cy="-15" r="3" fill="#0f1a26" />
+      </g>
+    ))
+  }
+</svg>
+
+<style>
+  .map {
+    display: block;
+    width: 100%;
+    height: 140px;
+    margin-top: 18px;
+    border-radius: 14px;
+    border: 1px solid #20344a;
+  }
+</style>

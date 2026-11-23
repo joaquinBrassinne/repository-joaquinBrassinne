@@ -1,0 +1,49 @@
+---
+import type { LinkProject } from "../data/portfolio";
+import Tile from "./Tile.astro";
+
+interface Props {
+  project: LinkProject;
+}
+
+const { project } = Astro.props;
+---
+
+{
+  project.href ? (
+    <Tile href={project.href} target="_blank" rel="noopener">
+      <p class="label">{project.label}</p>
+      <h2>{project.name}</h2>
+      <p class="description">{project.description}</p>
+      <span class="arrow" aria-hidden="true">↗</span>
+      <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+    </Tile>
+  ) : (
+    <Tile as="article">
+      <p class="label">{project.label}</p>
+      <h2>{project.name}</h2>
+      <p class="description">{project.description}</p>
+    </Tile>
+  )
+}
+
+<style>
+  h2 {
+    margin: 6px 0 4px;
+    font-size: 17px;
+  }
+
+  .description {
+    color: var(--muted);
+    font-size: 13px;
+    padding-right: 20px;
+  }
+
+  .arrow {
+    position: absolute;
+    right: 20px;
+    bottom: 18px;
+    color: var(--muted);
+    font-size: 18px;
+  }
+</style>

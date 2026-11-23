@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "chosen": "03-bento.html",
+  "handoffs": {
+    "03-bento.html": {
+      "status": "implemented",
+      "queued": false,
+      "sentAt": "2026-11-23T00:54:07.261Z",
+      "startedAt": "2026-11-23T00:54:25.673Z",
+      "implementedAt": "2026-11-23T00:58:04.017Z",
+      "note": "Astro + TS estático, contenido en src/data/portfolio.ts. MOVO en producción con link a somosmovo.com.ar.",
+      "previewUrl": "http://127.0.0.1:4321/"
+    }
+  }
+}
