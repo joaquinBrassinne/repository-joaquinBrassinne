@@ -59,13 +59,13 @@ export interface LinkProject {
 export const profile: Profile = {
   name: "Joaquín Brassinne",
   initials: "JB",
-  role: "Backend Developer",
+  role: "Desarrollador de Software",
   summary:
     "Go y Java/Spring Boot. Construyo APIs que escalan y se pueden mantener, y sistemas que hoy usan clientes reales.",
   availability: "Buscando rol Backend · Go o Java",
   email: "joakobrassinne@gmail.com",
   github: "https://github.com/joaquinBrassinne",
-  education: "Desarrollador de software",
+  education: "Tecnico Superior en Desarrollo de software",
 };
 
 export const experience: Experience = {
